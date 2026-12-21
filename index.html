@@ -38,7 +38,27 @@
       background: var(--cream);
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
       overflow: hidden;
+      position: relative;
     }
+
+    .audio-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 50;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(75, 21, 30, 0.25);
+      background: rgba(242, 236, 226, 0.88);
+      color: var(--burgundy);
+      font-size: 15px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .audio-btn.muted { opacity: 0.55; }
 
     .en-serif { font-family: 'Cormorant Garamond', serif; }
 
@@ -62,10 +82,7 @@
       color: var(--muted);
     }
 
-    .cover-block {
-      position: relative;
-      z-index: 2;
-    }
+    .cover-block { position: relative; z-index: 2; }
 
     .cover-title {
       font-family: 'Amiri', serif;
@@ -304,10 +321,7 @@
       margin-bottom: 26px;
     }
 
-    .field {
-      margin-bottom: 20px;
-      text-align: right;
-    }
+    .field { margin-bottom: 20px; text-align: right; }
 
     .field label {
       display: block;
@@ -328,9 +342,7 @@
       outline: none;
     }
 
-    .field input::placeholder {
-      color: rgba(242, 236, 226, 0.45);
-    }
+    .field input::placeholder { color: rgba(242, 236, 226, 0.45); }
 
     .btn-accept,
     .btn-decline {
@@ -358,17 +370,8 @@
       border: 1px solid rgba(242, 236, 226, 0.45);
     }
 
-    .btn-accept:hover,
-    .btn-decline:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
-
-    .btn-accept:disabled,
-    .btn-decline:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
+    .btn-accept:hover, .btn-decline:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-accept:disabled, .btn-decline:disabled { opacity: 0.6; cursor: wait; }
 
     .status-box {
       display: none;
@@ -394,6 +397,8 @@
 </head>
 <body>
   <div class="invite-shell">
+    <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+    <button type="button" class="audio-btn muted" id="audioToggle" aria-label="تشغيل أو كتم الموسيقى">♪</button>
 
     <!-- 1. Cover -->
     <section class="cover">
@@ -511,7 +516,49 @@
   <script>
     const RSVP_ENDPOINT = "ضع_رابط_الحفظ_هنا";
 
-    // زر إضافة للتقويم (السبت 9 يناير 2027، الاستقبال 18:30 - 19:00 بتوقيت الرياض +03:00)
+    // الموسيقى الخلفية
+    const bgMusic = document.getElementById('bgMusic');
+    const audioToggle = document.getElementById('audioToggle');
+    let userMuted = false;
+    let unlocked = false;
+    bgMusic.volume = 0.35;
+
+    function syncAudioUI() {
+      audioToggle.classList.toggle('muted', bgMusic.paused);
+      audioToggle.textContent = bgMusic.paused ? '♪' : '❚❚';
+    }
+
+    async function tryPlay() {
+      if (userMuted) return;
+      try {
+        await bgMusic.play();
+        unlocked = true;
+        syncAudioUI();
+      } catch (_) {
+        syncAudioUI();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', tryPlay);
+    ['pointerdown', 'touchstart', 'scroll'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        if (!unlocked && !userMuted) tryPlay();
+      }, { passive: true, once: true });
+    });
+
+    audioToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (bgMusic.paused) {
+        userMuted = false;
+        tryPlay();
+      } else {
+        userMuted = true;
+        bgMusic.pause();
+        syncAudioUI();
+      }
+    });
+
+    // زر إضافة للتقويم
     document.getElementById('addCalendarBtn').addEventListener('click', () => {
       const icsContent = [
         'BEGIN:VCALENDAR',
@@ -540,6 +587,7 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
+    // RSVP
     const form = document.getElementById('rsvpForm');
     const statusBox = document.getElementById('statusBox');
     const buttons = document.querySelectorAll('[data-status]');
@@ -552,11 +600,7 @@
         const guests = countInput.value || '1';
         const status = btn.getAttribute('data-status');
 
-        if (!name) {
-          nameInput.focus();
-          return;
-        }
-
+        if (!name) { nameInput.focus(); return; }
         buttons.forEach(b => b.disabled = true);
 
         try {
@@ -565,12 +609,7 @@
               method: 'POST',
               mode: 'no-cors',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                name,
-                guests,
-                status,
-                submittedAt: new Date().toISOString()
-              })
+              body: JSON.stringify({ name, guests, status, submittedAt: new Date().toISOString() })
             });
           }
 
