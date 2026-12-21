@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دعوة عقد قران أريج</title>
+  <title>دعوة عقد قران أريج · Areej Nikah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -24,12 +24,14 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: #1d1917;
+      background:
+        radial-gradient(circle at top, rgba(158, 176, 189, 0.16), transparent 45%),
+        #1d1917;
       color: var(--ink);
       font-family: "Tajawal", sans-serif;
       display: flex;
       justify-content: center;
-      padding: 0;
+      padding: 24px 12px;
       margin: 0;
       min-height: 100vh;
     }
@@ -37,11 +39,22 @@
     .invite-shell {
       width: 100%;
       max-width: 480px;
-      background: var(--cream);
+      background: linear-gradient(180deg, var(--cream-soft) 0%, var(--cream) 100%);
+      border: 1px solid rgba(75, 21, 30, 0.18);
+      border-radius: 30px;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
       overflow: hidden;
       position: relative;
-      padding: 44px 24px 48px;
+      padding: 58px 24px 44px;
+    }
+
+    .invite-shell::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(75, 21, 30, 0.14);
+      border-radius: 22px;
+      pointer-events: none;
     }
 
     .audio-btn {
@@ -49,83 +62,171 @@
       top: 16px;
       left: 16px;
       z-index: 50;
-      border: 1px solid rgba(75, 21, 30, 0.22);
+      border: 1px solid rgba(75, 21, 30, 0.24);
       background: rgba(242, 236, 226, 0.94);
       color: var(--burgundy);
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       font-family: "Tajawal", sans-serif;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
     }
 
     .hero {
+      position: relative;
       text-align: center;
-      border-bottom: 1px solid rgba(75, 21, 30, 0.16);
       padding-bottom: 24px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(75, 21, 30, 0.16);
     }
 
     .kicker {
-      font-size: 12px;
-      letter-spacing: 2.2px;
+      font-size: 11px;
+      letter-spacing: 2.4px;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .lotus-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--burgundy);
+      font-family: "Amiri", serif;
+      font-size: 15px;
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+
+    .lotus-mark::before,
+    .lotus-mark::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blush), var(--burgundy));
     }
 
     h1 {
       font-family: "Amiri", serif;
-      font-size: 36px;
-      line-height: 1.25;
+      font-size: 38px;
+      line-height: 1.2;
       margin: 0 0 8px;
       color: var(--burgundy-dark);
+      font-weight: 700;
     }
 
     .host {
       font-size: 15px;
       color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .host-en {
+      font-size: 12px;
+      letter-spacing: 1.4px;
+      color: rgba(75, 21, 30, 0.65);
+    }
+
+    .opening-quote {
+      background: rgba(255, 253, 249, 0.62);
+      border: 1px solid rgba(75, 21, 30, 0.12);
+      border-radius: 20px;
+      padding: 16px 18px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .opening-quote p {
+      margin: 0;
+      font-family: "Amiri", serif;
+      font-size: 20px;
+      color: var(--burgundy-dark);
+      line-height: 1.65;
+    }
+
+    .opening-quote span {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      color: var(--muted);
     }
 
     .meta-card {
       background: var(--cream-soft);
-      border: 1px solid rgba(75, 21, 30, 0.14);
-      border-radius: 20px;
+      border: 1px solid rgba(75, 21, 30, 0.16);
+      border-radius: 22px;
       padding: 18px 20px;
-      margin-bottom: 24px;
-      line-height: 1.95;
-      font-size: 15px;
+      margin-bottom: 20px;
+      box-shadow: inset 0 0 0 1px rgba(214, 178, 163, 0.25);
     }
 
     .meta-row {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px dashed rgba(75, 21, 30, 0.12);
-      padding: 6px 0;
+      align-items: baseline;
+      gap: 14px;
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(75, 21, 30, 0.15);
+      font-size: 14.5px;
     }
 
-    .meta-row:last-child { border-bottom: none; }
-    .meta-label { color: var(--muted); font-weight: 500; }
-    .meta-val { color: var(--burgundy-dark); font-weight: 700; text-align: left; }
+    .meta-row:last-child {
+      border-bottom: none;
+    }
+
+    .meta-label {
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .meta-val {
+      color: var(--burgundy-dark);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .policy-banner {
+      background: linear-gradient(135deg, rgba(158, 176, 189, 0.22), rgba(214, 178, 163, 0.26));
+      border: 1px solid rgba(75, 21, 30, 0.16);
+      border-radius: 18px;
+      padding: 13px 16px;
+      text-align: center;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+      color: var(--burgundy-dark);
+      font-weight: 700;
+    }
+
+    .policy-banner small {
+      display: block;
+      margin-top: 3px;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 11.5px;
+      letter-spacing: 0.6px;
+    }
 
     .actions-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .btn-outline {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(75, 21, 30, 0.25);
-      background: transparent;
+      padding: 12px 14px;
+      border-radius: 15px;
+      border: 1px solid rgba(75, 21, 30, 0.28);
+      background: rgba(255, 253, 249, 0.55);
       color: var(--burgundy);
       font-family: "Tajawal", sans-serif;
       font-size: 14px;
@@ -136,15 +237,16 @@
 
     .rsvp-box {
       background: var(--cream-soft);
-      border: 1px solid rgba(75, 21, 30, 0.16);
-      border-radius: 22px;
-      padding: 22px 18px;
+      border: 1px solid rgba(75, 21, 30, 0.18);
+      border-radius: 24px;
+      padding: 24px 18px;
+      position: relative;
     }
 
     .rsvp-heading {
       font-family: "Amiri", serif;
-      font-size: 25px;
-      margin: 0 0 6px;
+      font-size: 27px;
+      margin: 0 0 4px;
       text-align: center;
       color: var(--burgundy-dark);
     }
@@ -172,7 +274,7 @@
       width: 100%;
       padding: 12px 14px;
       border-radius: 14px;
-      border: 1px solid rgba(75, 21, 30, 0.22);
+      border: 1px solid rgba(75, 21, 30, 0.24);
       background: #fffdf9;
       color: var(--burgundy-dark);
       font-family: "Tajawal", sans-serif;
@@ -182,6 +284,7 @@
 
     input:focus, select:focus {
       border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(75, 21, 30, 0.08);
     }
 
     .rsvp-actions {
@@ -193,24 +296,24 @@
 
     .btn-attend, .btn-decline {
       padding: 13px 12px;
-      border-radius: 14px;
+      border-radius: 15px;
       border: none;
       font-family: "Tajawal", sans-serif;
       font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
     .btn-attend {
-      background: var(--burgundy);
+      background: linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
       color: var(--cream-soft);
     }
 
     .btn-decline {
-      background: rgba(75, 21, 30, 0.1);
+      background: rgba(214, 178, 163, 0.28);
       color: var(--burgundy-dark);
-      border: 1px solid rgba(75, 21, 30, 0.2);
+      border: 1px solid rgba(75, 21, 30, 0.24);
     }
 
     .btn-attend:disabled, .btn-decline:disabled {
@@ -224,8 +327,8 @@
       padding: 18px 16px;
       border-radius: 18px;
       text-align: center;
-      border: 1px solid rgba(75, 21, 30, 0.18);
-      background: rgba(255, 253, 249, 0.85);
+      border: 1px solid rgba(75, 21, 30, 0.2);
+      background: rgba(255, 253, 249, 0.88);
     }
 
     .rsvp-feedback.show {
@@ -234,18 +337,18 @@
     }
 
     .rsvp-feedback.attend {
-      border-color: rgba(111, 122, 74, 0.55);
-      background: rgba(111, 122, 74, 0.1);
+      border-color: rgba(111, 122, 74, 0.6);
+      background: rgba(111, 122, 74, 0.12);
     }
 
     .rsvp-feedback.decline {
       border-color: rgba(75, 21, 30, 0.35);
-      background: rgba(214, 178, 163, 0.22);
+      background: rgba(214, 178, 163, 0.25);
     }
 
     .feedback-main {
       font-family: "Amiri", serif;
-      font-size: 23px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--burgundy-dark);
       margin-bottom: 6px;
@@ -254,15 +357,30 @@
 
     .feedback-sub {
       font-size: 13.5px;
+      color: var(--burgundy);
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    .feedback-en {
+      margin-top: 6px;
+      font-size: 11.5px;
+      letter-spacing: 0.8px;
       color: var(--muted);
-      line-height: 1.6;
     }
 
     .sync-note {
-      margin-top: 10px;
-      font-size: 12px;
+      margin-top: 8px;
+      font-size: 11.5px;
       color: var(--muted);
+    }
+
+    .footer-sign {
+      margin-top: 24px;
       text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
     }
 
     @keyframes fadeUp {
@@ -277,10 +395,17 @@
 
   <main class="invite-shell">
     <header class="hero">
-      <div class="kicker">Areej &amp; Hazem · Nikah</div>
+      <div class="kicker">A LITTLE GATHERING, A LOVELY BEGINNING</div>
+      <div class="lotus-mark">Areej &amp; Hazem · Nikah</div>
       <h1>عقد قران أريج</h1>
       <div class="host">بدعوة كريمة من أم مشعل</div>
+      <div class="host-en">Hosted by Om Mishal</div>
     </header>
+
+    <section class="opening-quote" aria-label="كلمة ترحيبية">
+      <p>بارك الله لهما وبارك عليهما وجمع بينهما في خير</p>
+      <span>Winter Garden Celebration · Shalet Auj</span>
+    </section>
 
     <section class="meta-card" aria-label="تفاصيل المناسبة">
       <div class="meta-row">
@@ -293,17 +418,22 @@
       </div>
       <div class="meta-row">
         <span class="meta-label">المكان</span>
-        <span class="meta-val">شاليه أوج</span>
+        <span class="meta-val">شاليه أوج · Shalet Auj</span>
       </div>
       <div class="meta-row">
-        <span class="meta-label">ملاحظة</span>
-        <span class="meta-val">نعتذر عن اصطحاب الأطفال</span>
+        <span class="meta-label">الدعوة</span>
+        <span class="meta-val">عقد قران أريج</span>
       </div>
     </section>
 
+    <div class="policy-banner">
+      نعتذر عن اصطحاب الأطفال
+      <small>Adults-Only Gathering · Kindly note no children</small>
+    </div>
+
     <div class="actions-row">
       <button type="button" class="btn-outline" id="icsBtn">إضافة للتقويم</button>
-      <a class="btn-outline" href="#rsvpSection">تأكيد الحضور</a>
+      <a class="btn-outline" href="#rsvpSection">تأكيد الحضور · RSVP</a>
     </div>
 
     <section class="rsvp-box" id="rsvpSection">
@@ -336,9 +466,15 @@
       <div id="rsvpFeedback" class="rsvp-feedback" aria-live="polite">
         <div id="feedbackMain" class="feedback-main"></div>
         <div id="feedbackSub" class="feedback-sub"></div>
+        <div id="feedbackEn" class="feedback-en"></div>
         <div id="syncNote" class="sync-note"></div>
       </div>
     </section>
+
+    <footer class="footer-sign">
+      بانتظار إطلالتكم التي تزيد ليلتنا جمالاً<br />
+      A Little Gathering, A Lovely Beginning
+    </footer>
   </main>
 
   <script>
@@ -384,9 +520,9 @@
         "BEGIN:VEVENT",
         "DTSTART:20270109T153000Z",
         "DTEND:20270109T160000Z",
-        "SUMMARY:عقد قران أريج",
-        "LOCATION:شاليه أوج",
-        "DESCRIPTION:دعوة عقد قران أريج بدعوة من أم مشعل",
+        "SUMMARY:عقد قران أريج · Areej Nikah",
+        "LOCATION:شاليه أوج · Shalet Auj",
+        "DESCRIPTION:دعوة عقد قران أريج بدعوة كريمة من أم مشعل · Adults-only gathering",
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");
@@ -405,6 +541,7 @@
     const feedbackBox = document.getElementById("rsvpFeedback");
     const feedbackMain = document.getElementById("feedbackMain");
     const feedbackSub = document.getElementById("feedbackSub");
+    const feedbackEn = document.getElementById("feedbackEn");
     const syncNote = document.getElementById("syncNote");
     const actionButtons = Array.from(document.querySelectorAll("[data-status]"));
 
@@ -417,10 +554,12 @@
         feedbackBox.classList.add("attend");
         feedbackMain.textContent = "يسعدنا تأكيد حضوركم";
         feedbackSub.textContent = `${greeting}بانتظاركم بكل سرور`;
+        feedbackEn.textContent = "Confirmed · We can't wait to welcome you at Shalet Auj";
       } else {
         feedbackBox.classList.add("decline");
         feedbackMain.textContent = "تم تسجيل اعتذاركم";
         feedbackSub.textContent = `${greeting}سنفتقد حضوركم`;
+        feedbackEn.textContent = "Declined · You will be missed";
       }
 
       syncNote.textContent = syncStatus || "";
