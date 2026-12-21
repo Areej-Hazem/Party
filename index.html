@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دعوة لحضور عقد قران أريج</title>
+  <title>دعوة لحضور عقد قران أريج · Areej Nikah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -15,7 +15,6 @@
       --burgundy-dark: #360d14;
       --blush: #d6b2a3;
       --ink-dark: #1f1b18;
-      --ink-burgundy: #4b151e;
       --ink-light: #f3ece2;
       --olive: #6f7a4a;
     }
@@ -40,40 +39,31 @@
       position: relative;
     }
 
-    .audio-btn {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      z-index: 60;
-      border: 1px solid rgba(75, 21, 30, 0.25);
-      background: rgba(230, 223, 211, 0.92);
-      color: var(--burgundy);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-family: "Tajawal", sans-serif;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-    }
-
     .dots {
       position: absolute;
       width: 130px;
       height: 130px;
       background-image: radial-gradient(currentColor 1.25px, transparent 1.25px);
       background-size: 10px 10px;
-      opacity: 0.35;
+      opacity: 0.32;
       pointer-events: none;
     }
 
-    /* القسم 1: الغلاف والترحيب (كريمي) */
-    .section-cream {
+    /* الطبقة 1: كريمي - الحديقة الشتوية والترحيب */
+    .layer-cream {
       position: relative;
       background: var(--cream);
       color: var(--burgundy);
-      padding: 36px 26px 46px;
+      padding: 28px 26px 44px;
       overflow: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
     }
 
     .top-en {
@@ -81,18 +71,29 @@
       font-style: italic;
       font-size: 15px;
       color: var(--olive);
-      text-align: left;
       direction: ltr;
-      margin-bottom: 24px;
+    }
+
+    .audio-btn {
+      border: 1px solid rgba(75, 21, 30, 0.25);
+      background: rgba(243, 236, 226, 0.85);
+      color: var(--burgundy);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: "Tajawal", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .cover-title {
       font-family: "Amiri", serif;
       font-size: 56px;
-      line-height: 1.18;
+      line-height: 1.16;
       font-weight: 700;
       color: var(--burgundy-dark);
-      margin: 18px 0 28px;
+      margin: 12px 0 24px;
       text-align: right;
     }
 
@@ -100,31 +101,25 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 10px 0 42px;
+      margin: 8px 0 36px;
     }
 
     .branch-line::before {
       content: "";
       flex: 1;
       height: 1px;
-      background: rgba(75, 21, 30, 0.45);
+      background: rgba(75, 21, 30, 0.42);
     }
 
     .branch-svg {
-      width: 140px;
+      width: 145px;
       height: 36px;
       color: var(--olive);
       flex-shrink: 0;
     }
 
-    .dots-cream {
-      bottom: 8px;
-      right: 12px;
-      color: var(--burgundy);
-    }
-
     .welcome-block {
-      padding-top: 28px;
+      padding-top: 26px;
       border-top: 1px solid rgba(75, 21, 30, 0.14);
       text-align: center;
     }
@@ -133,14 +128,14 @@
       font-family: "Amiri", serif;
       font-size: 30px;
       color: var(--burgundy-dark);
-      margin: 0 0 12px;
+      margin: 0 0 10px;
     }
 
     .welcome-copy {
       font-size: 15px;
       line-height: 2;
       color: var(--ink-dark);
-      margin: 0 0 24px;
+      margin: 0 0 22px;
     }
 
     .welcome-copy .highlight {
@@ -154,7 +149,6 @@
       align-items: center;
       font-size: 13px;
       color: var(--olive);
-      padding-top: 10px;
     }
 
     .hosted-en {
@@ -164,18 +158,24 @@
       direction: ltr;
     }
 
-    /* القسم 2: التفاصيل والموعد والمكان (أزرق رمادي) */
-    .section-slate {
+    .dots-cream {
+      bottom: 8px;
+      right: 12px;
+      color: var(--burgundy);
+    }
+
+    /* الطبقة 2: أزرق رمادي - الموعد والمكان والحديقة */
+    .layer-slate {
       position: relative;
       background: var(--slate);
       color: var(--ink-dark);
-      padding: 46px 26px 48px;
+      padding: 44px 26px 48px;
       overflow: hidden;
     }
 
     .detail-block {
-      border-bottom: 1px solid rgba(31, 27, 24, 0.45);
-      padding: 18px 0 16px;
+      border-bottom: 1px solid rgba(31, 27, 24, 0.42);
+      padding: 16px 0 14px;
       text-align: right;
     }
 
@@ -184,7 +184,7 @@
       letter-spacing: 2.2px;
       text-transform: uppercase;
       color: rgba(31, 27, 24, 0.72);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       direction: ltr;
       text-align: left;
     }
@@ -193,20 +193,20 @@
       font-family: "Amiri", serif;
       font-size: 27px;
       color: var(--ink-dark);
-      line-height: 1.4;
+      line-height: 1.38;
     }
 
     .celebration-note {
-      padding: 24px 0 18px;
+      padding: 22px 0 18px;
       border-bottom: 1px solid rgba(31, 27, 24, 0.35);
       text-align: center;
       font-family: "Amiri", serif;
-      font-size: 23px;
+      font-size: 22px;
       line-height: 1.75;
     }
 
     .kids-note {
-      padding: 20px 0 24px;
+      padding: 18px 0 22px;
       text-align: center;
       font-family: "Amiri", serif;
       font-size: 19px;
@@ -236,19 +236,19 @@
     }
 
     .dots-slate {
-      bottom: 10px;
+      bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
       color: var(--burgundy);
-      opacity: 0.25;
+      opacity: 0.24;
     }
 
-    /* القسم 3: RSVP (عنابي داكن) */
-    .section-burgundy {
+    /* الطبقة 3: عنابي داكن - RSVP */
+    .layer-burgundy {
       position: relative;
       background: var(--burgundy);
       color: var(--ink-light);
-      padding: 46px 26px 54px;
+      padding: 44px 26px 52px;
       overflow: hidden;
     }
 
@@ -269,7 +269,7 @@
       font-size: 12px;
       letter-spacing: 3px;
       color: rgba(243, 236, 226, 0.72);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .rsvp-title {
@@ -284,13 +284,13 @@
       font-style: italic;
       font-size: 18px;
       color: var(--blush);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       direction: ltr;
       text-align: right;
     }
 
     .field-line {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .field-line label {
@@ -393,13 +393,16 @@
   </style>
 </head>
 <body>
-  <button type="button" class="audio-btn" id="musicBtn">♪ موسيقى الدعوة</button>
   <audio id="bgMusic" src="music.mp3" loop preload="metadata"></audio>
 
   <main class="invite-shell">
-    <!-- القسم 1: كريمي -->
-    <section class="section-cream">
-      <div class="top-en">Winter Garden Edition</div>
+    <!-- الطبقة 1: كريمي -->
+    <section class="layer-cream">
+      <div class="top-bar">
+        <span class="top-en">Winter Garden · A Little Gathering, A Lovely Beginning</span>
+        <button type="button" class="audio-btn" id="musicBtn">♪ موسيقى الدعوة</button>
+      </div>
+
       <h1 class="cover-title">دعوة<br />لحضور عقد<br />قران</h1>
 
       <div class="branch-line">
@@ -416,7 +419,7 @@
         <h2 class="welcome-heading">بكل حب، تدعوكم أم مشعل</h2>
         <p class="welcome-copy">
           لمشاركتها فرحة عقد قران ابنتها <span class="highlight">أريج</span><br />
-          اختاروا إطلالتكم بما يناسب أجواء الحديقة، ونتمنى أن تجمعنا بكم أمسية جميلة.
+          اختاروا إطلالتكم بما يناسب أجواء الحديقة الشتوية، ونتمنى أن تجمعنا بكم أمسية جميلة.
         </p>
         <div class="hosted-row">
           <span>أريج</span>
@@ -427,8 +430,8 @@
       <div class="dots dots-cream"></div>
     </section>
 
-    <!-- القسم 2: أزرق رمادي -->
-    <section class="section-slate">
+    <!-- الطبقة 2: أزرق رمادي -->
+    <section class="layer-slate">
       <div class="detail-block">
         <div class="detail-label">DATE</div>
         <div class="detail-value">السبت، 9 يناير 2027</div>
@@ -441,13 +444,13 @@
 
       <div class="detail-block">
         <div class="detail-label">LOCATION</div>
-        <div class="detail-value">شاليه أوج · Shalet Auj</div>
+        <div class="detail-value">موقع الاحتفال</div>
       </div>
 
       <div class="celebration-note">
-        <div class="detail-label" style="text-align:center; margin-bottom:10px;">OUTDOOR CELEBRATION</div>
+        <div class="detail-label" style="text-align:center; margin-bottom:10px;">WINTER GARDEN CELEBRATION</div>
         يقام الاحتفال في الهواء الطلق<br />
-        في أجواء الحديقة المسائية.
+        في أجواء الحديقة الشتوية المسائية.
       </div>
 
       <div class="kids-note">
@@ -456,14 +459,14 @@
 
       <div class="quick-actions">
         <button type="button" class="slate-btn" id="icsBtn">تذكير بالموعد (.ics)</button>
-        <a class="slate-btn" href="https://maps.google.com/?q=%D8%B4%D8%A7%D9%84%D9%8A%D9%87+%D8%A3%D9%88%D8%AC" target="_blank" rel="noopener">الموقع على الخريطة</a>
+        <a class="slate-btn" id="locationBtn" href="https://maps.app.goo.gl/37WfAM2SrBBecybf8?g_st=ic" target="_blank" rel="noopener">اللوكيشن</a>
       </div>
 
       <div class="dots dots-slate"></div>
     </section>
 
-    <!-- القسم 3: عنابي RSVP -->
-    <section class="section-burgundy" id="rsvp">
+    <!-- الطبقة 3: عنابي RSVP -->
+    <section class="layer-burgundy" id="rsvp">
       <svg class="rsvp-top-branch" viewBox="0 0 200 80" fill="none" aria-hidden="true">
         <path d="M0 14C65 18 125 34 190 64" stroke="currentColor" stroke-width="1.5" />
         <ellipse cx="42" cy="24" rx="13" ry="5" transform="rotate(14 42 24)" fill="currentColor" />
@@ -507,7 +510,16 @@
   </main>
 
   <script>
-    const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwavOav6Zh5jaFpIFPU2rA2V4iw4EJuaQG_Duh5zTWJSeUF2Ap1DV1sKfU1LAURrNup/exec";
+    const CONFIG = {
+      rsvpEndpoint: "https://script.google.com/macros/s/AKfycbwavOav6Zh5jaFpIFPU2rA2V4iw4EJuaQG_Duh5zTWJSeUF2Ap1DV1sKfU1LAURrNup/exec",
+      locationUrl: "https://maps.app.goo.gl/37WfAM2SrBBecybf8?g_st=ic",
+      eventTitle: "عقد قران أريج",
+      eventLocationLabel: "موقع الاحتفال",
+      eventDescription: "دعوة عقد قران أريج بدعوة من أم مشعل"
+    };
+
+    const locationBtn = document.getElementById("locationBtn");
+    locationBtn.href = CONFIG.locationUrl;
 
     const audio = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
@@ -549,9 +561,9 @@
         "BEGIN:VEVENT",
         "DTSTART:20270109T153000Z",
         "DTEND:20270109T160000Z",
-        "SUMMARY:عقد قران أريج",
-        "LOCATION:شاليه أوج",
-        "DESCRIPTION:دعوة عقد قران أريج بدعوة من أم مشعل",
+        `SUMMARY:${CONFIG.eventTitle}`,
+        `LOCATION:${CONFIG.eventLocationLabel}`,
+        `DESCRIPTION:${CONFIG.eventDescription}`,
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");
@@ -603,7 +615,7 @@
         renderFeedback(isAttending, name, "جاري تسجيل الرد في جدول الحضور...");
 
         try {
-          await fetch(RSVP_ENDPOINT, {
+          await fetch(CONFIG.rsvpEndpoint, {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
