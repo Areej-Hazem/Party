@@ -181,19 +181,23 @@
       z-index: 1;
     }
 
-    /* الطبقة 2: أزرق رمادي - الموعد والمكان والحديقة */
+    /* الطبقة 2: أزرق رمادي - الموعد والحديقة */
     .layer-slate {
       position: relative;
       background: var(--slate);
       color: var(--ink-dark);
-      padding: 44px 26px 46px;
+      padding: 46px 26px 48px;
       overflow: hidden;
     }
 
     .detail-block {
       border-bottom: 1px solid rgba(31, 27, 24, 0.42);
-      padding: 16px 0 14px;
+      padding: 18px 0 16px;
       text-align: right;
+    }
+
+    .detail-block:last-of-type {
+      border-bottom: none;
     }
 
     .detail-label {
@@ -201,70 +205,58 @@
       letter-spacing: 2.2px;
       text-transform: uppercase;
       color: rgba(31, 27, 24, 0.72);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       direction: ltr;
       text-align: left;
     }
 
     .detail-value {
       font-family: "Amiri", serif;
-      font-size: 27px;
+      font-size: 28px;
       color: var(--ink-dark);
       line-height: 1.38;
     }
 
-    .location-chip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--burgundy);
-      color: var(--ink-light);
-      text-decoration: none;
-      border-radius: 999px;
-      padding: 7px 16px;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 15px;
-      letter-spacing: 1px;
-      direction: ltr;
-      white-space: nowrap;
-      margin-top: 8px;
-    }
-
     .celebration-note {
-      padding: 22px 0 18px;
+      padding: 24px 0 20px;
+      border-top: 1px solid rgba(31, 27, 24, 0.35);
       border-bottom: 1px solid rgba(31, 27, 24, 0.35);
       text-align: center;
       font-family: "Amiri", serif;
       font-size: 22px;
-      line-height: 1.75;
+      line-height: 1.78;
     }
 
     .kids-note {
-      padding: 18px 0 16px;
+      padding: 20px 0 22px;
       text-align: center;
       font-family: "Amiri", serif;
       font-size: 19px;
       line-height: 1.8;
     }
 
-    .reminder-wrap {
+    .actions-pair {
       display: flex;
       justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
       position: relative;
       z-index: 2;
       margin-top: 4px;
     }
 
-    .reminder-btn {
+    .pill-btn {
       background: var(--burgundy);
       color: var(--ink-light);
       border: none;
       border-radius: 999px;
-      padding: 7px 18px;
+      padding: 8px 18px;
       font-family: "Cormorant Garamond", serif;
       font-size: 14px;
       letter-spacing: 0.8px;
       direction: ltr;
+      text-decoration: none;
       cursor: pointer;
     }
 
@@ -476,11 +468,6 @@
         <div class="detail-value">الساعة 6:30 – 7:00 مساءً</div>
       </div>
 
-      <div class="detail-block">
-        <div class="detail-label">LOCATION</div>
-        <a class="location-chip" id="locationBtn" href="https://maps.app.goo.gl/37WfAM2SrBBecybf8?g_st=ic" target="_blank" rel="noopener">Location</a>
-      </div>
-
       <div class="celebration-note">
         <div class="detail-label" style="text-align:center; margin-bottom:10px;">WINTER GARDEN CELEBRATION</div>
         يقام الاحتفال في الهواء الطلق<br />
@@ -491,8 +478,9 @@
         يمنع استقبال الأطفال بتاتاً، ونأمل تفهّمكم.
       </div>
 
-      <div class="reminder-wrap">
-        <button type="button" class="reminder-btn" id="icsBtn">Celebration Reminder</button>
+      <div class="actions-pair">
+        <button type="button" class="pill-btn" id="icsBtn">Celebration Reminder</button>
+        <a class="pill-btn" id="locationBtn" href="https://maps.app.goo.gl/37WfAM2SrBBecybf8?g_st=ic" target="_blank" rel="noopener">Location</a>
       </div>
 
       <div class="dots dots-slate"></div>
