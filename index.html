@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دعوة لحضور عقد قران | أريج</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+  <title>دعوة عقد قران أريج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --cream: #ebe4d8;
@@ -20,16 +20,18 @@
       --olive: #6f7a4a;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
       background: #1d1917;
       color: var(--ink);
-      font-family: 'Tajawal', sans-serif;
+      font-family: "Tajawal", sans-serif;
       display: flex;
       justify-content: center;
       padding: 0;
+      margin: 0;
+      min-height: 100vh;
     }
 
     .invite-shell {
@@ -39,6 +41,7 @@
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
       overflow: hidden;
       position: relative;
+      padding: 44px 24px 48px;
     }
 
     .audio-btn {
@@ -46,584 +49,419 @@
       top: 16px;
       left: 16px;
       z-index: 50;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(75, 21, 30, 0.25);
-      background: rgba(242, 236, 226, 0.88);
+      border: 1px solid rgba(75, 21, 30, 0.22);
+      background: rgba(242, 236, 226, 0.94);
       color: var(--burgundy);
-      font-size: 15px;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: "Tajawal", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(6px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .audio-btn.muted { opacity: 0.55; }
-
-    .en-serif { font-family: 'Cormorant Garamond', serif; }
-
-    /* 1. Cover */
-    .cover {
-      min-height: 540px;
-      padding: 36px 28px 54px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      gap: 44px;
-      position: relative;
-      background: var(--cream);
+    .hero {
+      text-align: center;
+      border-bottom: 1px solid rgba(75, 21, 30, 0.16);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
     }
 
-    .edition {
-      text-align: left;
-      direction: ltr;
-      font-size: 11px;
+    .kicker {
+      font-size: 12px;
       letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: "Amiri", serif;
+      font-size: 36px;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      color: var(--burgundy-dark);
+    }
+
+    .host {
+      font-size: 15px;
       color: var(--muted);
     }
 
-    .cover-block { position: relative; z-index: 2; }
-
-    .cover-title {
-      font-family: 'Amiri', serif;
-      font-size: clamp(40px, 10.5vw, 54px);
-      line-height: 1.18;
-      font-weight: 700;
-      color: var(--burgundy);
-      text-align: right;
-      margin-bottom: 22px;
-    }
-
-    .cover-title span { display: block; }
-
-    .branch-line {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .branch-line .line {
-      flex: 1;
-      height: 1px;
-      background: rgba(75, 21, 30, 0.35);
-    }
-
-    .dots-corner {
-      position: absolute;
-      bottom: 14px;
-      right: 16px;
-      width: 82px;
-      height: 82px;
-      background-image: radial-gradient(rgba(75, 21, 30, 0.28) 1px, transparent 1px);
-      background-size: 10px 10px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    /* 2. Host & Welcome */
-    .host-section {
+    .meta-card {
       background: var(--cream-soft);
-      padding: 52px 28px 44px;
-      border-top: 1px solid rgba(75, 21, 30, 0.12);
-    }
-
-    .host-lead {
-      font-family: 'Amiri', serif;
-      font-size: clamp(28px, 7.5vw, 36px);
-      line-height: 1.35;
-      color: var(--burgundy);
-      margin-bottom: 18px;
-      text-align: right;
-    }
-
-    .host-invite {
-      font-family: 'Amiri', serif;
-      font-size: 22px;
-      line-height: 1.85;
-      color: #4d3d39;
-      text-align: right;
-      margin-bottom: 14px;
-    }
-
-    .host-invite .name-highlight {
-      font-weight: 700;
-      color: var(--burgundy);
-    }
-
-    .host-dress {
-      font-family: 'Tajawal', sans-serif;
-      font-size: 14.5px;
-      line-height: 1.9;
-      color: var(--muted);
-      text-align: right;
-      margin-bottom: 30px;
-    }
-
-    .host-footer {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      border-top: 1px solid rgba(75, 21, 30, 0.2);
-      padding-top: 14px;
-    }
-
-    .host-footer .en-note {
-      direction: ltr;
-      font-style: italic;
-      font-size: 17px;
-      color: #6b7d4c;
-    }
-
-    /* 3. Date, Time & Outdoor Policy */
-    .details-section {
-      background: var(--slate);
-      color: #1f272d;
-      padding: 52px 26px 44px;
+      border: 1px solid rgba(75, 21, 30, 0.14);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      line-height: 1.95;
+      font-size: 15px;
     }
 
     .meta-row {
-      border-bottom: 1px solid rgba(31, 39, 45, 0.32);
-      padding: 16px 0;
-    }
-
-    .meta-label {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 12px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: rgba(31, 39, 45, 0.72);
-      text-align: left;
-      direction: ltr;
-      margin-bottom: 4px;
-    }
-
-    .meta-value {
-      font-family: 'Amiri', serif;
-      font-size: 23px;
-      color: #1c2227;
-      text-align: right;
-    }
-
-    .outdoor-box {
-      padding: 32px 4px 24px;
-      text-align: center;
-    }
-
-    .outdoor-tag {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 12px;
-      letter-spacing: 2.8px;
-      text-transform: uppercase;
-      color: rgba(31, 39, 45, 0.78);
-      margin-bottom: 12px;
-    }
-
-    .outdoor-text {
-      font-family: 'Amiri', serif;
-      font-size: 24px;
-      line-height: 1.5;
-      color: #1c2227;
-    }
-
-    .kids-policy {
-      border-top: 1px solid rgba(31, 39, 45, 0.32);
-      padding-top: 20px;
-      font-family: 'Amiri', serif;
-      font-size: 20px;
-      color: #1c2227;
-      text-align: right;
-      margin-bottom: 30px;
-    }
-
-    .actions-wrap {
       display: flex;
-      flex-direction: column;
-      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed rgba(75, 21, 30, 0.12);
+      padding: 6px 0;
+    }
+
+    .meta-row:last-child { border-bottom: none; }
+    .meta-label { color: var(--muted); font-weight: 500; }
+    .meta-val { color: var(--burgundy-dark); font-weight: 700; text-align: left; }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-    }
-
-    .location-btn {
-      display: inline-block;
-      width: 100%;
-      max-width: 320px;
-      padding: 15px 24px;
-      background: var(--burgundy);
-      color: var(--cream-soft);
-      text-decoration: none;
-      text-align: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      border-radius: 2px;
-      transition: background 0.25s ease, transform 0.2s ease;
-    }
-
-    .location-btn:hover {
-      background: var(--burgundy-dark);
-      transform: translateY(-1px);
-    }
-
-    .calendar-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 7px 16px;
-      background: transparent;
-      color: rgba(28, 34, 39, 0.85);
-      border: 1px solid rgba(28, 34, 39, 0.32);
-      border-radius: 2px;
-      font-family: 'Tajawal', sans-serif;
-      font-size: 12.5px;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .calendar-btn:hover {
-      background: rgba(28, 34, 39, 0.06);
-      border-color: rgba(28, 34, 39, 0.55);
-    }
-
-    /* 4. RSVP Section */
-    .rsvp-section {
-      background: var(--burgundy);
-      color: var(--cream-soft);
-      padding: 52px 28px 60px;
-    }
-
-    .rsvp-top-tag {
-      text-align: left;
-      direction: ltr;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 12px;
-      letter-spacing: 3px;
-      color: rgba(242, 236, 226, 0.72);
-      margin-bottom: 16px;
-    }
-
-    .rsvp-heading {
-      font-family: 'Amiri', serif;
-      font-size: 32px;
-      line-height: 1.3;
-      text-align: right;
-      margin-bottom: 4px;
-    }
-
-    .rsvp-sub-en {
-      direction: ltr;
-      text-align: left;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 19px;
-      color: var(--blush);
       margin-bottom: 26px;
     }
 
-    .field { margin-bottom: 20px; text-align: right; }
-
-    .field label {
-      display: block;
-      font-size: 14px;
-      color: var(--blush);
-      margin-bottom: 6px;
-    }
-
-    .field input {
-      width: 100%;
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(75, 21, 30, 0.25);
       background: transparent;
-      border: none;
-      border-bottom: 1px solid rgba(242, 236, 226, 0.45);
-      padding: 10px 4px;
-      color: var(--cream-soft);
-      font-family: 'Amiri', serif;
-      font-size: 20px;
-      outline: none;
-    }
-
-    .field input::placeholder { color: rgba(242, 236, 226, 0.45); }
-
-    .btn-accept,
-    .btn-decline {
-      width: 100%;
-      padding: 16px 20px;
-      font-family: 'Amiri', serif;
-      font-size: 22px;
-      cursor: pointer;
-      border-radius: 2px;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-accept {
-      background: var(--blush);
-      color: var(--burgundy-dark);
-      border: none;
+      color: var(--burgundy);
+      font-family: "Tajawal", sans-serif;
+      font-size: 14px;
       font-weight: 700;
-      margin-top: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .rsvp-box {
+      background: var(--cream-soft);
+      border: 1px solid rgba(75, 21, 30, 0.16);
+      border-radius: 22px;
+      padding: 22px 18px;
+    }
+
+    .rsvp-heading {
+      font-family: "Amiri", serif;
+      font-size: 25px;
+      margin: 0 0 6px;
+      text-align: center;
+      color: var(--burgundy-dark);
+    }
+
+    .rsvp-sub {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .field {
       margin-bottom: 14px;
     }
 
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(75, 21, 30, 0.22);
+      background: #fffdf9;
+      color: var(--burgundy-dark);
+      font-family: "Tajawal", sans-serif;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--burgundy);
+    }
+
+    .rsvp-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-attend, .btn-decline {
+      padding: 13px 12px;
+      border-radius: 14px;
+      border: none;
+      font-family: "Tajawal", sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-attend {
+      background: var(--burgundy);
+      color: var(--cream-soft);
+    }
+
     .btn-decline {
-      background: transparent;
-      color: var(--cream-soft);
-      border: 1px solid rgba(242, 236, 226, 0.45);
+      background: rgba(75, 21, 30, 0.1);
+      color: var(--burgundy-dark);
+      border: 1px solid rgba(75, 21, 30, 0.2);
     }
 
-    .btn-accept:hover, .btn-decline:hover { opacity: 0.92; transform: translateY(-1px); }
-    .btn-accept:disabled, .btn-decline:disabled { opacity: 0.6; cursor: wait; }
+    .btn-attend:disabled, .btn-decline:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
 
-    .status-box {
+    .rsvp-feedback {
       display: none;
-      margin-top: 22px;
-      padding: 16px;
-      border: 1px solid rgba(214, 178, 163, 0.55);
-      background: rgba(255, 255, 255, 0.06);
+      margin-top: 18px;
+      padding: 18px 16px;
+      border-radius: 18px;
       text-align: center;
-      font-family: 'Amiri', serif;
-      font-size: 20px;
-      color: var(--cream-soft);
+      border: 1px solid rgba(75, 21, 30, 0.18);
+      background: rgba(255, 253, 249, 0.85);
     }
 
-    .footer-note {
-      background: var(--burgundy-dark);
-      color: rgba(242, 236, 226, 0.68);
-      text-align: center;
-      padding: 18px 16px;
+    .rsvp-feedback.show {
+      display: block;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .rsvp-feedback.attend {
+      border-color: rgba(111, 122, 74, 0.55);
+      background: rgba(111, 122, 74, 0.1);
+    }
+
+    .rsvp-feedback.decline {
+      border-color: rgba(75, 21, 30, 0.35);
+      background: rgba(214, 178, 163, 0.22);
+    }
+
+    .feedback-main {
+      font-family: "Amiri", serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .feedback-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .sync-note {
+      margin-top: 10px;
       font-size: 12px;
-      letter-spacing: 1.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
-  <div class="invite-shell">
-    <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
-    <button type="button" class="audio-btn muted" id="audioToggle" aria-label="تشغيل أو كتم الموسيقى">♪</button>
+  <button type="button" class="audio-btn" id="musicBtn">♪ موسيقى الدعوة</button>
+  <audio id="bgMusic" src="music.mp3" loop preload="metadata"></audio>
 
-    <!-- 1. Cover -->
-    <section class="cover">
-      <div class="edition en-serif">Winter Garden Edition</div>
+  <main class="invite-shell">
+    <header class="hero">
+      <div class="kicker">Areej &amp; Hazem · Nikah</div>
+      <h1>عقد قران أريج</h1>
+      <div class="host">بدعوة كريمة من أم مشعل</div>
+    </header>
 
-      <div class="cover-block">
-        <h1 class="cover-title">
-          <span>دعوة</span>
-          <span>لحضور عقد</span>
-          <span>قران</span>
-        </h1>
-
-        <div class="branch-line" aria-hidden="true">
-          <span class="line"></span>
-          <svg width="92" height="22" viewBox="0 0 96 24" fill="none">
-            <path d="M2 16C28 14 56 12 94 7" stroke="#6f7a4a" stroke-width="1.3"/>
-            <ellipse cx="22" cy="11" rx="7" ry="3.2" transform="rotate(-18 22 11)" fill="#6f7a4a"/>
-            <ellipse cx="38" cy="17" rx="6.5" ry="3" transform="rotate(20 38 17)" fill="#6f7a4a"/>
-            <ellipse cx="58" cy="9" rx="7" ry="3.2" transform="rotate(-16 58 9)" fill="#6f7a4a"/>
-            <ellipse cx="74" cy="14" rx="6" ry="2.8" transform="rotate(18 74 14)" fill="#6f7a4a"/>
-          </svg>
-        </div>
-      </div>
-
-      <div class="dots-corner" aria-hidden="true"></div>
-    </section>
-
-    <!-- 2. Host & Welcome -->
-    <section class="host-section">
-      <p class="host-lead">بكل حب، تدعوكم أم مشعل</p>
-      <p class="host-invite">
-        لمشاركتها فرحة عقد قران ابنتها <span class="name-highlight">أريج.</span>
-      </p>
-      <p class="host-dress">
-        اختاروا إطلالتكم بما يناسب أجواء الحديقة، ونتمنى أن تجمعنا بكم أمسية جميلة.
-      </p>
-      <div class="host-footer">
-        <span class="en-note en-serif">Hosted with love</span>
-      </div>
-    </section>
-
-    <!-- 3. Date, Time, Outdoor & Kids Policy + LOCATION & CALENDAR -->
-    <section class="details-section">
+    <section class="meta-card" aria-label="تفاصيل المناسبة">
       <div class="meta-row">
-        <div class="meta-label">DATE</div>
-        <div class="meta-value">السبت، 9 يناير 2027</div>
+        <span class="meta-label">التاريخ</span>
+        <span class="meta-val">السبت 9 يناير 2027</span>
       </div>
-
       <div class="meta-row">
-        <div class="meta-label">TIME</div>
-        <div class="meta-value">الاستقبال من 6:30 إلى 7:00 مساءً</div>
+        <span class="meta-label">الوقت</span>
+        <span class="meta-val">6:30 مساءً – 7:00 مساءً</span>
       </div>
-
-      <div class="outdoor-box">
-        <div class="outdoor-tag">OUTDOOR CELEBRATION</div>
-        <p class="outdoor-text">
-          يقام الاحتفال في الهواء الطلق<br>
-          في أجواء الحديقة المسائية.
-        </p>
+      <div class="meta-row">
+        <span class="meta-label">المكان</span>
+        <span class="meta-val">شاليه أوج</span>
       </div>
-
-      <div class="kids-policy">
-        يُمنع استقبال الأطفال بتاتاً، ونأمل تفهّمكم.
-      </div>
-
-      <div class="actions-wrap">
-        <a class="location-btn" href="https://maps.app.goo.gl/3AxTyuBh5bN2QfeU8?g_st=ic" target="_blank" rel="noopener">
-          LOCATION
-        </a>
-        <button type="button" class="calendar-btn" id="addCalendarBtn">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="16" rx="2"/>
-            <line x1="16" y1="3" x2="16" y2="7"/>
-            <line x1="8" y1="3" x2="8" y2="7"/>
-            <line x1="3" y1="10" x2="21" y2="10"/>
-          </svg>
-          <span>إضافة للتقويم</span>
-        </button>
+      <div class="meta-row">
+        <span class="meta-label">ملاحظة</span>
+        <span class="meta-val">نعتذر عن اصطحاب الأطفال</span>
       </div>
     </section>
 
-    <!-- 4. RSVP -->
-    <section class="rsvp-section" id="rsvp">
-      <div class="rsvp-top-tag">RSVP</div>
-      <h2 class="rsvp-heading">يسعدنا تأكيد حضوركم.</h2>
-      <p class="rsvp-sub-en">Kindly confirm your attendance</p>
+    <div class="actions-row">
+      <button type="button" class="btn-outline" id="icsBtn">إضافة للتقويم</button>
+      <a class="btn-outline" href="#rsvpSection">تأكيد الحضور</a>
+    </div>
 
-      <form id="rsvpForm">
+    <section class="rsvp-box" id="rsvpSection">
+      <h2 class="rsvp-heading">تأكيد الحضور</h2>
+      <p class="rsvp-sub">يسعدنا معرفة ردكم الكريم ليُسجَّل مباشرة في قائمة الحضور</p>
+
+      <form id="rsvpForm" novalidate>
         <div class="field">
-          <label for="guestName">الاسم</label>
-          <input id="guestName" name="name" type="text" required placeholder="الاسم الكامل" />
+          <label for="guestName">الاسم الكريم</label>
+          <input id="guestName" name="name" type="text" placeholder="اكتب اسمك هنا" required />
         </div>
 
         <div class="field">
           <label for="guestCount">عدد الحضور</label>
-          <input id="guestCount" name="guests" type="number" min="1" max="15" value="2" required />
+          <select id="guestCount" name="guests">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
         </div>
 
-        <button type="button" class="btn-accept" data-status="سأحضر بكل سرور">
-          سأحضر بكل سرور
-        </button>
-        <button type="button" class="btn-decline" data-status="أعتذر عن الحضور">
-          أعتذر عن الحضور
-        </button>
-
-        <div class="status-box" id="statusBox"></div>
+        <div class="rsvp-actions">
+          <button type="button" class="btn-attend" data-status="سأحضر بكل سرور">سأحضر بكل سرور</button>
+          <button type="button" class="btn-decline" data-status="أعتذر عن الحضور">أعتذر عن الحضور</button>
+        </div>
       </form>
-    </section>
 
-    <div class="footer-note en-serif">
-      WINTER GARDEN • 09.01.2027
-    </div>
-  </div>
+      <div id="rsvpFeedback" class="rsvp-feedback" aria-live="polite">
+        <div id="feedbackMain" class="feedback-main"></div>
+        <div id="feedbackSub" class="feedback-sub"></div>
+        <div id="syncNote" class="sync-note"></div>
+      </div>
+    </section>
+  </main>
 
   <script>
-    const RSVP_ENDPOINT = "ضع_رابط_الحفظ_هنا";
+    const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwavOav6Zh5jaFpIFPU2rA2V4iw4EJuaQG_Duh5zTWJSeUF2Ap1DV1sKfU1LAURrNup/exec";
 
-    // الموسيقى الخلفية
-    const bgMusic = document.getElementById('bgMusic');
-    const audioToggle = document.getElementById('audioToggle');
-    let userMuted = false;
-    let unlocked = false;
-    bgMusic.volume = 0.35;
+    const audio = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let musicPlaying = false;
 
-    function syncAudioUI() {
-      audioToggle.classList.toggle('muted', bgMusic.paused);
-      audioToggle.textContent = bgMusic.paused ? '♪' : '❚❚';
-    }
-
-    async function tryPlay() {
-      if (userMuted) return;
+    async function toggleMusic() {
       try {
-        await bgMusic.play();
-        unlocked = true;
-        syncAudioUI();
+        if (audio.paused) {
+          await audio.play();
+          musicPlaying = true;
+          musicBtn.textContent = "❚❚ إيقاف الموسيقى";
+        } else {
+          audio.pause();
+          musicPlaying = false;
+          musicBtn.textContent = "♪ موسيقى الدعوة";
+        }
       } catch (_) {
-        syncAudioUI();
+        musicBtn.textContent = "♪ تعذر التشغيل";
       }
     }
 
-    window.addEventListener('DOMContentLoaded', tryPlay);
-    ['pointerdown', 'touchstart', 'scroll'].forEach(evt => {
-      window.addEventListener(evt, () => {
-        if (!unlocked && !userMuted) tryPlay();
-      }, { passive: true, once: true });
-    });
+    musicBtn.addEventListener("click", toggleMusic);
 
-    audioToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (bgMusic.paused) {
-        userMuted = false;
-        tryPlay();
-      } else {
-        userMuted = true;
-        bgMusic.pause();
-        syncAudioUI();
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("#musicBtn")) return;
+      if (!musicPlaying && audio.paused) {
+        audio.play().then(() => {
+          musicPlaying = true;
+          musicBtn.textContent = "❚❚ إيقاف الموسيقى";
+        }).catch(() => {});
       }
-    });
+    }, { once: true });
 
-    // زر إضافة للتقويم
-    document.getElementById('addCalendarBtn').addEventListener('click', () => {
-      const icsContent = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Areej Invitation//AR',
-        'BEGIN:VEVENT',
-        'UID:areej-nikah-20270109@party',
-        'DTSTAMP:20261221T050000Z',
-        'DTSTART;TZID=Asia/Riyadh:20270109T183000',
-        'DTEND;TZID=Asia/Riyadh:20270109T190000',
-        'SUMMARY:عقد قران أريج — الاستقبال',
-        'DESCRIPTION:الاستقبال من 6:30 إلى 7:00 مساءً في الهواء الطلق. يُمنع استقبال الأطفال.',
-        'LOCATION:https://maps.app.goo.gl/3AxTyuBh5bN2QfeU8?g_st=ic',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
+    document.getElementById("icsBtn").addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Areej Nikah//AR",
+        "BEGIN:VEVENT",
+        "DTSTART:20270109T153000Z",
+        "DTEND:20270109T160000Z",
+        "SUMMARY:عقد قران أريج",
+        "LOCATION:شاليه أوج",
+        "DESCRIPTION:دعوة عقد قران أريج بدعوة من أم مشعل",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
 
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
+      const link = document.createElement("a");
       link.href = url;
-      link.download = 'invitation-2027-01-09.ics';
-      document.body.appendChild(link);
+      link.download = "areej-nikah.ics";
       link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      URL.revokeObjectURL(url);
     });
 
-    // RSVP
-    const form = document.getElementById('rsvpForm');
-    const statusBox = document.getElementById('statusBox');
-    const buttons = document.querySelectorAll('[data-status]');
+    const nameInput = document.getElementById("guestName");
+    const countInput = document.getElementById("guestCount");
+    const feedbackBox = document.getElementById("rsvpFeedback");
+    const feedbackMain = document.getElementById("feedbackMain");
+    const feedbackSub = document.getElementById("feedbackSub");
+    const syncNote = document.getElementById("syncNote");
+    const actionButtons = Array.from(document.querySelectorAll("[data-status]"));
 
-    buttons.forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const nameInput = document.getElementById('guestName');
-        const countInput = document.getElementById('guestCount');
+    function renderFeedback(isAttending, guestName, syncStatus) {
+      const cleanName = (guestName || "").trim();
+      const greeting = cleanName ? `شكراً ${cleanName}، ` : "شكراً لكم، ";
+
+      feedbackBox.classList.remove("attend", "decline");
+      if (isAttending) {
+        feedbackBox.classList.add("attend");
+        feedbackMain.textContent = "يسعدنا تأكيد حضوركم";
+        feedbackSub.textContent = `${greeting}بانتظاركم بكل سرور`;
+      } else {
+        feedbackBox.classList.add("decline");
+        feedbackMain.textContent = "تم تسجيل اعتذاركم";
+        feedbackSub.textContent = `${greeting}سنفتقد حضوركم`;
+      }
+
+      syncNote.textContent = syncStatus || "";
+      feedbackBox.classList.add("show");
+      feedbackBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    actionButtons.forEach((btn) => {
+      btn.addEventListener("click", async () => {
         const name = nameInput.value.trim();
-        const guests = countInput.value || '1';
-        const status = btn.getAttribute('data-status');
+        if (!name) {
+          nameInput.focus();
+          nameInput.reportValidity();
+          return;
+        }
 
-        if (!name) { nameInput.focus(); return; }
-        buttons.forEach(b => b.disabled = true);
+        const status = btn.dataset.status;
+        const isAttending = status.includes("سأحضر");
+        const guests = isAttending ? Number(countInput.value || 1) : 0;
+
+        actionButtons.forEach((b) => { b.disabled = true; });
+        renderFeedback(isAttending, name, "جاري حفظ الرد في سجل الحضور...");
+
+        if (!RSVP_ENDPOINT || !RSVP_ENDPOINT.startsWith("https://")) {
+          renderFeedback(isAttending, name, "تنبيه: لم يتم ضبط رابط الحفظ بعد.");
+          actionButtons.forEach((b) => { b.disabled = false; });
+          return;
+        }
 
         try {
-          if (RSVP_ENDPOINT && !RSVP_ENDPOINT.includes('ضع_رابط')) {
-            await fetch(RSVP_ENDPOINT, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ name, guests, status, submittedAt: new Date().toISOString() })
-            });
-          }
-
-          statusBox.style.display = 'block';
-          statusBox.textContent = status.includes('سأحضر')
-            ? `تم تأكيد حضوركم (${guests}) يا ${name}، ننتظركم بكل حب.`
-            : `تم تسجيل اعتذاركم يا ${name}، شاكرين لطفكم وتفهّمكم.`;
-          form.reset();
-          countInput.value = '2';
-        } catch (e) {
-          statusBox.style.display = 'block';
-          statusBox.textContent = 'تعذر الإرسال حالياً، يرجى المحاولة مرة أخرى.';
+          await fetch(RSVP_ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ name, guests, status })
+          });
+          renderFeedback(isAttending, name, "تم إرسال ردكم إلى جدول الحضور.");
+        } catch (_) {
+          renderFeedback(isAttending, name, "تعذر الاتصال بالجدول مؤقتاً، يرجى المحاولة مرة أخرى.");
         } finally {
-          buttons.forEach(b => b.disabled = false);
+          actionButtons.forEach((b) => { b.disabled = false; });
         }
       });
     });
