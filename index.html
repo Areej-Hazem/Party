@@ -218,9 +218,11 @@
       margin-bottom: 30px;
     }
 
-    .location-wrap {
+    .actions-wrap {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
 
     .location-btn {
@@ -244,6 +246,27 @@
     .location-btn:hover {
       background: var(--burgundy-dark);
       transform: translateY(-1px);
+    }
+
+    .calendar-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 16px;
+      background: transparent;
+      color: rgba(28, 34, 39, 0.85);
+      border: 1px solid rgba(28, 34, 39, 0.32);
+      border-radius: 2px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .calendar-btn:hover {
+      background: rgba(28, 34, 39, 0.06);
+      border-color: rgba(28, 34, 39, 0.55);
     }
 
     /* 4. RSVP Section */
@@ -412,7 +435,7 @@
       </div>
     </section>
 
-    <!-- 3. Date, Time, Outdoor & Kids Policy + LOCATION -->
+    <!-- 3. Date, Time, Outdoor & Kids Policy + LOCATION & CALENDAR -->
     <section class="details-section">
       <div class="meta-row">
         <div class="meta-label">DATE</div>
@@ -421,7 +444,7 @@
 
       <div class="meta-row">
         <div class="meta-label">TIME</div>
-        <div class="meta-value">الساعة 7:00 مساءً</div>
+        <div class="meta-value">الاستقبال من 6:30 إلى 7:00 مساءً</div>
       </div>
 
       <div class="outdoor-box">
@@ -436,10 +459,19 @@
         يُمنع استقبال الأطفال بتاتاً، ونأمل تفهّمكم.
       </div>
 
-      <div class="location-wrap">
+      <div class="actions-wrap">
         <a class="location-btn" href="https://maps.app.goo.gl/3AxTyuBh5bN2QfeU8?g_st=ic" target="_blank" rel="noopener">
           LOCATION
         </a>
+        <button type="button" class="calendar-btn" id="addCalendarBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <line x1="16" y1="3" x2="16" y2="7"/>
+            <line x1="8" y1="3" x2="8" y2="7"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>إضافة للتقويم</span>
+        </button>
       </div>
     </section>
 
@@ -478,6 +510,35 @@
 
   <script>
     const RSVP_ENDPOINT = "ضع_رابط_الحفظ_هنا";
+
+    // زر إضافة للتقويم (السبت 9 يناير 2027، الاستقبال 18:30 - 19:00 بتوقيت الرياض +03:00)
+    document.getElementById('addCalendarBtn').addEventListener('click', () => {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Areej Invitation//AR',
+        'BEGIN:VEVENT',
+        'UID:areej-nikah-20270109@party',
+        'DTSTAMP:20261221T050000Z',
+        'DTSTART;TZID=Asia/Riyadh:20270109T183000',
+        'DTEND;TZID=Asia/Riyadh:20270109T190000',
+        'SUMMARY:عقد قران أريج — الاستقبال',
+        'DESCRIPTION:الاستقبال من 6:30 إلى 7:00 مساءً في الهواء الطلق. يُمنع استقبال الأطفال.',
+        'LOCATION:https://maps.app.goo.gl/3AxTyuBh5bN2QfeU8?g_st=ic',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'invitation-2027-01-09.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
 
     const form = document.getElementById('rsvpForm');
     const statusBox = document.getElementById('statusBox');
