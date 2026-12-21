@@ -3,226 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Areej & Hazem | 09.01.2027</title>
+  <title>دعوة لحضور عقد قران | أريج</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --cream: #f5f1ea;
-      --winter: #e8eaec;
-      --burgundy: #4a1c24;
-      --burgundy-dark: #341218;
-      --ink: #2c2420;
-      --muted: #6e625b;
-      --gold: #a98952;
-      --border: #d8cfc3;
+      --cream: #ebe4d8;
+      --cream-soft: #f2ece2;
+      --slate: #9eb0bd;
+      --burgundy: #4b151e;
+      --burgundy-dark: #360d14;
+      --blush: #d6b2a3;
+      --ink: #4b151e;
+      --muted: #6c5d58;
+      --olive: #6f7a4a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Tajawal', sans-serif;
-      background: var(--cream);
+      background: #1d1917;
       color: var(--ink);
-      line-height: 1.75;
-      overflow-x: hidden;
-    }
-
-    .serif-en {
-      font-family: 'Cormorant Garamond', serif;
-      letter-spacing: 0.04em;
-    }
-
-    .serif-ar {
-      font-family: 'Amiri', serif;
-    }
-
-    section {
-      padding: 84px 20px;
+      font-family: 'Tajawal', sans-serif;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
+      justify-content: center;
+      padding: 0;
     }
 
-    .container {
+    .invite-shell {
       width: 100%;
-      max-width: 540px;
-      margin: 0 auto;
+      max-width: 480px;
+      background: var(--cream);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
     }
 
-    /* 1. Editorial Cover */
+    .en-serif { font-family: 'Cormorant Garamond', serif; }
+    .ar-serif { font-family: 'Amiri', serif; }
+
+    /* 1. Cover */
     .cover {
       min-height: 92vh;
-      justify-content: center;
-      background: var(--cream);
-      border-bottom: 1px solid var(--border);
+      padding: 44px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       position: relative;
+      background: var(--cream);
     }
 
-    .issue-tag {
+    .edition {
+      text-align: left;
+      direction: ltr;
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      color: var(--muted);
+    }
+
+    .cover-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(50px, 14vw, 72px);
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--burgundy);
+      text-align: right;
+      margin: 24px 0;
+    }
+
+    .cover-title span { display: block; }
+
+    .branch-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .branch-line .line {
+      flex: 1;
+      height: 1px;
+      background: rgba(75, 21, 30, 0.45);
+    }
+
+    .dots-corner {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      width: 96px;
+      height: 96px;
+      background-image: radial-gradient(rgba(75, 21, 30, 0.35) 1.1px, transparent 1.1px);
+      background-size: 10px 10px;
+      pointer-events: none;
+    }
+
+    /* 2. Host & Welcome */
+    .host-section {
+      background: var(--cream-soft);
+      padding: 64px 28px 56px;
+      border-top: 1px solid rgba(75, 21, 30, 0.12);
+    }
+
+    .host-lead {
+      font-family: 'Amiri', serif;
+      font-size: clamp(30px, 8vw, 40px);
+      line-height: 1.35;
+      color: var(--burgundy);
+      margin-bottom: 18px;
+      text-align: right;
+    }
+
+    .host-body {
+      font-size: 16px;
+      line-height: 1.9;
+      color: #4d3d39;
+      text-align: right;
+      margin-bottom: 34px;
+    }
+
+    .host-body .name-highlight {
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    .host-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid rgba(75, 21, 30, 0.25);
+      padding-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .host-footer .en-note {
+      direction: ltr;
+      font-style: italic;
+      font-size: 17px;
+      color: #6b7d4c;
+    }
+
+    /* 3. Date, Time & Outdoor Policy */
+    .details-section {
+      background: var(--slate);
+      color: #1f272d;
+      padding: 56px 26px 46px;
+    }
+
+    .meta-row {
+      border-bottom: 1px solid rgba(31, 39, 45, 0.35);
+      padding: 18px 0;
+    }
+
+    .meta-label {
+      font-family: 'Cormorant Garamond', serif;
       font-size: 12px;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--muted);
+      color: rgba(31, 39, 45, 0.72);
+      text-align: left;
+      direction: ltr;
+      margin-bottom: 6px;
+    }
+
+    .meta-value {
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      color: #1c2227;
+      text-align: right;
+    }
+
+    .outdoor-box {
+      padding: 34px 4px 28px;
+      text-align: center;
+    }
+
+    .outdoor-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: rgba(31, 39, 45, 0.78);
+      margin-bottom: 14px;
+    }
+
+    .outdoor-text {
+      font-family: 'Amiri', serif;
+      font-size: 25px;
+      line-height: 1.5;
+      color: #1c2227;
       margin-bottom: 24px;
     }
 
-    .names-en {
-      font-size: clamp(44px, 11vw, 68px);
-      font-weight: 600;
-      line-height: 1.05;
-      color: var(--burgundy);
-      margin-bottom: 14px;
-    }
-
-    .names-en span {
-      display: block;
-      font-style: italic;
-      font-size: 0.55em;
-      color: var(--gold);
-      margin: 6px 0;
-    }
-
-    .names-ar {
-      font-size: 28px;
-      color: var(--ink);
-      margin-bottom: 26px;
-    }
-
-    .subtitle {
-      font-size: 14px;
-      letter-spacing: 2px;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
-      display: inline-block;
-    }
-
-    /* 2. Date Section */
-    .date-section {
-      background: #fdfbf8;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .date-grid {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    .big-day {
-      font-size: clamp(92px, 24vw, 140px);
-      font-weight: 600;
-      line-height: 0.9;
-      color: var(--burgundy);
-    }
-
-    .date-meta {
+    .kids-policy {
+      border-top: 1px solid rgba(31, 39, 45, 0.35);
+      padding-top: 22px;
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      color: #1c2227;
       text-align: right;
-      border-right: 1px solid var(--border);
-      padding-right: 22px;
+      margin-bottom: 32px;
     }
 
-    .date-meta .month {
-      font-size: 26px;
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .date-meta .dow {
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    .date-meta .time {
-      margin-top: 6px;
-      font-size: 14px;
-      color: var(--gold);
-      font-weight: 500;
-    }
-
-    /* 3. Winter Atmosphere */
-    .winter-section {
-      background: var(--winter);
-      border-bottom: 1px solid #d4d8dc;
-    }
-
-    .winter-title {
-      font-size: 28px;
-      color: var(--burgundy);
-      margin-bottom: 14px;
-    }
-
-    .winter-text {
-      color: #464b50;
-      font-size: 15px;
-      max-width: 440px;
-      margin: 0 auto 14px;
-    }
-
-    .winter-note {
-      font-size: 13px;
-      color: #636970;
-      border-top: 1px solid #cfd4d9;
-      padding-top: 14px;
-      margin-top: 16px;
-    }
-
-    /* 4. Ticket Card */
-    .ticket-section {
-      background: var(--cream);
-    }
-
-    .ticket {
-      width: 100%;
-      max-width: 420px;
-      background: #fdfbf8;
-      border: 1.5px solid var(--burgundy);
-      border-radius: 16px;
-      padding: 34px 26px;
-      position: relative;
-      box-shadow: 0 18px 40px rgba(74, 28, 36, 0.08);
-    }
-
-    .ticket-top {
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-
-    .ticket-title {
-      font-size: 32px;
-      color: var(--burgundy);
-      margin-bottom: 8px;
-    }
-
-    .ticket-dash {
-      border-top: 1px dashed var(--border);
-      margin: 20px 0;
+    .location-wrap {
+      display: flex;
+      justify-content: center;
+      padding-bottom: 8px;
     }
 
     .location-btn {
       display: inline-block;
       width: 100%;
-      max-width: 260px;
-      padding: 14px 26px;
+      max-width: 320px;
+      padding: 15px 24px;
       background: var(--burgundy);
-      color: #fff;
+      color: var(--cream-soft);
       text-decoration: none;
-      border-radius: 999px;
-      font-size: 14px;
-      letter-spacing: 2.5px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      transition: 0.25s ease;
+      border-radius: 2px;
+      transition: background 0.25s ease, transform 0.2s ease;
     }
 
     .location-btn:hover {
@@ -230,242 +237,252 @@
       transform: translateY(-1px);
     }
 
-    /* 5. RSVP Section */
+    /* 4. RSVP Section */
     .rsvp-section {
       background: var(--burgundy);
-      color: #f7f1e8;
+      color: var(--cream-soft);
+      padding: 54px 28px 64px;
     }
 
-    .rsvp-title {
-      font-size: 40px;
-      color: #f7f1e8;
-      margin-bottom: 6px;
+    .rsvp-top-tag {
+      text-align: left;
+      direction: ltr;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: rgba(242, 236, 226, 0.72);
+      margin-bottom: 18px;
     }
 
-    .rsvp-sub {
-      font-size: 14px;
-      color: #d9c9c0;
+    .rsvp-heading {
+      font-family: 'Amiri', serif;
+      font-size: 34px;
+      line-height: 1.3;
+      text-align: right;
+      margin-bottom: 4px;
+    }
+
+    .rsvp-sub-en {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: var(--blush);
       margin-bottom: 28px;
     }
 
-    .rsvp-form {
-      width: 100%;
-      max-width: 440px;
-      text-align: right;
-    }
-
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 20px;
+      text-align: right;
     }
 
     .field label {
       display: block;
-      font-size: 13px;
-      color: #e6d8cf;
+      font-size: 14px;
+      color: var(--blush);
       margin-bottom: 6px;
     }
 
-    .field input, .field select, .field textarea {
+    .field input {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-family: inherit;
-      font-size: 14px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(242, 236, 226, 0.45);
+      padding: 10px 4px;
+      color: var(--cream-soft);
+      font-family: 'Amiri', serif;
+      font-size: 20px;
       outline: none;
     }
 
-    .field input::placeholder,
-    .field textarea::placeholder {
-      color: rgba(255, 255, 255, 0.55);
+    .field input::placeholder {
+      color: rgba(242, 236, 226, 0.45);
     }
 
-    .field select option {
-      background: var(--burgundy-dark);
-      color: #fff;
-    }
-
-    .rsvp-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .btn-rsvp {
-      padding: 14px 10px;
-      border-radius: 999px;
-      font-size: 14px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+    .btn-accept,
+    .btn-decline {
+      width: 100%;
+      padding: 16px 20px;
+      font-family: 'Amiri', serif;
+      font-size: 22px;
       cursor: pointer;
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      transition: 0.2s ease;
+      border-radius: 2px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
     .btn-accept {
-      background: #f5efe6;
-      color: var(--burgundy);
-      border: 1px solid #f5efe6;
+      background: var(--blush);
+      color: var(--burgundy-dark);
+      border: none;
+      font-weight: 700;
+      margin-top: 12px;
+      margin-bottom: 14px;
     }
 
     .btn-decline {
       background: transparent;
-      color: #f5efe6;
-      border: 1px solid rgba(245, 239, 230, 0.6);
+      color: var(--cream-soft);
+      border: 1px solid rgba(242, 236, 226, 0.45);
     }
 
-    .btn-rsvp:hover { opacity: 0.9; }
-    .btn-rsvp:disabled { opacity: 0.6; cursor: wait; }
+    .btn-accept:hover,
+    .btn-decline:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
 
-    .status-msg {
+    .btn-accept:disabled,
+    .btn-decline:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .status-box {
       display: none;
-      margin-top: 20px;
+      margin-top: 22px;
       padding: 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(214, 178, 163, 0.55);
+      background: rgba(255, 255, 255, 0.06);
       text-align: center;
-      font-size: 15px;
-      color: #f7f1e8;
+      font-family: 'Amiri', serif;
+      font-size: 20px;
+      color: var(--cream-soft);
     }
 
-    footer {
+    .footer-note {
       background: var(--burgundy-dark);
-      color: #c5b4ac;
+      color: rgba(242, 236, 226, 0.68);
       text-align: center;
-      padding: 28px 20px;
+      padding: 18px 16px;
       font-size: 12px;
       letter-spacing: 1.5px;
-    }
-
-    @media (max-width: 480px) {
-      .date-meta {
-        text-align: center;
-        border-right: none;
-        padding-right: 0;
-        border-top: 1px solid var(--border);
-        padding-top: 16px;
-      }
     }
   </style>
 </head>
 <body>
+  <div class="invite-shell">
 
-  <!-- 1. Editorial Cover -->
-  <section class="cover">
-    <div class="container">
-      <div class="issue-tag serif-en">Winter Gathering • 2027</div>
-      <h1 class="names-en serif-en">Areej <span>&amp;</span> Hazem</h1>
-      <div class="names-ar serif-ar">أريج &amp; حازم</div>
-      <div class="subtitle serif-en">A LITTLE GATHERING, A LOVELY BEGINNING</div>
-    </div>
-  </section>
+    <!-- 1. Cover -->
+    <section class="cover">
+      <div class="edition en-serif">Winter Garden Edition</div>
 
-  <!-- 2. Date -->
-  <section class="date-section">
-    <div class="container">
-      <div class="date-grid">
-        <div class="big-day serif-en">09</div>
-        <div class="date-meta">
-          <div class="month serif-en">January 2027</div>
-          <div class="dow">السبت — Saturday</div>
-          <div class="time serif-en">7:00 PM</div>
+      <div>
+        <h1 class="cover-title">
+          <span>دعوة</span>
+          <span>لحضور عقد</span>
+          <span>قران</span>
+        </h1>
+
+        <div class="branch-line" aria-hidden="true">
+          <span class="line"></span>
+          <svg width="96" height="24" viewBox="0 0 96 24" fill="none">
+            <path d="M2 16C28 14 56 12 94 7" stroke="#6f7a4a" stroke-width="1.3"/>
+            <ellipse cx="22" cy="11" rx="7" ry="3.2" transform="rotate(-18 22 11)" fill="#6f7a4a"/>
+            <ellipse cx="38" cy="17" rx="6.5" ry="3" transform="rotate(20 38 17)" fill="#6f7a4a"/>
+            <ellipse cx="58" cy="9" rx="7" ry="3.2" transform="rotate(-16 58 9)" fill="#6f7a4a"/>
+            <ellipse cx="74" cy="14" rx="6" ry="2.8" transform="rotate(18 74 14)" fill="#6f7a4a"/>
+          </svg>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 3. Winter Atmosphere -->
-  <section class="winter-section">
-    <div class="container">
-      <h2 class="winter-title serif-ar">أجواء شتوية دافئة</h2>
-      <p class="winter-text">
-        يسعدنا تشريفكم ومشاركتنا فرحة عقد القران في أمسية شتوية هادئة تجمعنا بكل حب ودفء.
+      <div class="dots-corner" aria-hidden="true"></div>
+    </section>
+
+    <!-- 2. Host & Welcome -->
+    <section class="host-section">
+      <p class="host-lead">بكل حب، تدعوكم أم مشعل</p>
+      <p class="host-body">
+        لمشاركتها فرحة عقد قران ابنتها <span class="name-highlight">أريج</span>.
+        اختاروا إطلالاتكم بما يناسب أجواء الحديقة، ونتمنى أن تجمعنا بكم أمسية جميلة.
       </p>
-      <p class="winter-text serif-en" style="font-size:18px; direction:ltr;">
-        We would be honored to have you celebrate this special winter evening with us.
-      </p>
-      <div class="winter-note">
-        ملاحظة لطيفة: الأجواء شتوية ومسائية، ننصح بإحضار معطف أنيق يليق بالبرودة.
+      <div class="host-footer">
+        <span>شاليه أوج</span>
+        <span class="en-note en-serif">Hosted with love</span>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 4. Ticket + Location -->
-  <section class="ticket-section">
-    <div class="ticket">
-      <div class="ticket-top serif-en">Admit One • Special Invitation</div>
-      <div class="ticket-title serif-en">The Garden</div>
-      <p style="font-size:14px; color:var(--muted);">يسرّنا حضوركم ومشاركتنا بداية حكايتنا</p>
-      <div class="ticket-dash"></div>
-      <!-- غيّري رابط قوقل ماب هنا برابط الموقع -->
-      <a class="location-btn serif-en" href="https://maps.google.com/?q=شاليه+أوج" target="_blank" rel="noopener">
-        LOCATION
-      </a>
-    </div>
-  </section>
+    <!-- 3. Date, Time, Outdoor & Kids Policy + LOCATION -->
+    <section class="details-section">
+      <div class="meta-row">
+        <div class="meta-label">DATE</div>
+        <div class="meta-value">السبت، 9 يناير 2027</div>
+      </div>
 
-  <!-- 5. RSVP -->
-  <section class="rsvp-section" id="rsvp">
-    <div class="container">
-      <h2 class="rsvp-title serif-en">RSVP</h2>
-      <p class="rsvp-sub">لطفاً تأكيد حضوركم أو الاعتذار من خلال النموذج التالي</p>
+      <div class="meta-row">
+        <div class="meta-label">TIME</div>
+        <div class="meta-value">الساعة 7:00 مساءً</div>
+      </div>
 
-      <form class="rsvp-form" id="rsvpForm">
+      <div class="outdoor-box">
+        <div class="outdoor-tag">OUTDOOR CELEBRATION</div>
+        <p class="outdoor-text">
+          يقام الاحتفال في الهواء الطلق<br>
+          في أجواء الحديقة المسائية.
+        </p>
+      </div>
+
+      <div class="kids-policy">
+        يُمنع استقبال الأطفال بتاتاً، ونأمل تفهّمكم.
+      </div>
+
+      <div class="location-wrap">
+        <a class="location-btn" href="https://maps.app.goo.gl/3AxTyuBh5bN2QfeU8?g_st=ic" target="_blank" rel="noopener">
+          LOCATION
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. RSVP -->
+    <section class="rsvp-section" id="rsvp">
+      <div class="rsvp-top-tag">RSVP</div>
+      <h2 class="rsvp-heading">يسعدنا تأكيد حضوركم.</h2>
+      <p class="rsvp-sub-en">Kindly confirm your attendance</p>
+
+      <form id="rsvpForm">
         <div class="field">
-          <label for="guestName">الاسم الكريم / Full Name</label>
-          <input id="guestName" name="name" type="text" required placeholder="اكتبي الاسم هنا" />
+          <label for="guestName">الاسم</label>
+          <input id="guestName" name="name" type="text" required placeholder="الاسم الكامل" />
         </div>
 
         <div class="field">
-          <label for="guests">عدد المرافقين / Guests</label>
-          <select id="guests" name="guests">
-            <option value="0">بدون مرافقين (Just me)</option>
-            <option value="1">مرافق واحد (+1)</option>
-            <option value="2">مرافقان (+2)</option>
-            <option value="3">3 مرافقين (+3)</option>
-          </select>
+          <label for="guestCount">عدد الحضور</label>
+          <input id="guestCount" name="guests" type="number" min="1" max="15" value="2" required />
         </div>
 
-        <div class="field">
-          <label for="note">ملاحظة اختيارية / Note (Optional)</label>
-          <textarea id="note" name="note" rows="2" placeholder="أي ملاحظة أو رسالة لطيفة..."></textarea>
-        </div>
+        <button type="button" class="btn-accept" data-status="سأحضر بكل سرور">
+          سأحضر بكل سرور
+        </button>
+        <button type="button" class="btn-decline" data-status="أعتذر عن الحضور">
+          أعتذر عن الحضور
+        </button>
 
-        <div class="rsvp-actions">
-          <button type="button" class="btn-rsvp btn-accept" data-status="Accept - أؤكد الحضور">Accept • أؤكد الحضور</button>
-          <button type="button" class="btn-rsvp btn-decline" data-status="Decline - أعتذر">Decline • أعتذر</button>
-        </div>
-
-        <div class="status-msg" id="statusMsg"></div>
+        <div class="status-box" id="statusBox"></div>
       </form>
-    </div>
-  </section>
+    </section>
 
-  <footer class="serif-en">
-    AREEJ &amp; HAZEM — JANUARY 9, 2027
-  </footer>
+    <div class="footer-note en-serif">
+      WINTER GARDEN • 09.01.2027
+    </div>
+  </div>
 
   <script>
-    // ضعي رابط Google Apps Script أو Formspree هنا لحفظ الردود في الخلفية بدون مغادرة الصفحة
     const RSVP_ENDPOINT = "ضع_رابط_الحفظ_هنا";
 
     const form = document.getElementById('rsvpForm');
-    const statusMsg = document.getElementById('statusMsg');
-    const buttons = document.querySelectorAll('.btn-rsvp');
+    const statusBox = document.getElementById('statusBox');
+    const buttons = document.querySelectorAll('[data-status]');
 
     buttons.forEach(btn => {
       btn.addEventListener('click', async () => {
-        const name = document.getElementById('guestName').value.trim();
-        const guests = document.getElementById('guests').value;
-        const note = document.getElementById('note').value.trim();
+        const nameInput = document.getElementById('guestName');
+        const countInput = document.getElementById('guestCount');
+        const name = nameInput.value.trim();
+        const guests = countInput.value || '1';
         const status = btn.getAttribute('data-status');
 
         if (!name) {
-          document.getElementById('guestName').focus();
+          nameInput.focus();
           return;
         }
 
@@ -477,18 +494,24 @@
               method: 'POST',
               mode: 'no-cors',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ name, guests, note, status, date: new Date().toISOString() })
+              body: JSON.stringify({
+                name,
+                guests,
+                status,
+                submittedAt: new Date().toISOString()
+              })
             });
           }
 
-          statusMsg.style.display = 'block';
-          statusMsg.textContent = status.includes('Accept')
-            ? `تم تأكيد حضوركم بنجاح يا ${name}، ننتظركم بكل حب ✨`
-            : `تم استلام اعتذاركم يا ${name}، نتمنى لكم كل الخير 🤍`;
+          statusBox.style.display = 'block';
+          statusBox.textContent = status.includes('سأحضر')
+            ? `تم تأكيد حضوركم (${guests}) يا ${name}، ننتظركم بكل حب.`
+            : `تم تسجيل اعتذاركم يا ${name}، شاكرين لطفكم وتفهّمكم.`;
           form.reset();
-        } catch (err) {
-          statusMsg.style.display = 'block';
-          statusMsg.textContent = 'حدث خطأ بسيط أثناء الإرسال، يرجى المحاولة مرة أخرى.';
+          countInput.value = '2';
+        } catch (e) {
+          statusBox.style.display = 'block';
+          statusBox.textContent = 'تعذر الإرسال حالياً، يرجى المحاولة مرة أخرى.';
         } finally {
           buttons.forEach(b => b.disabled = false);
         }
