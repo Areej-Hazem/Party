@@ -213,13 +213,6 @@
       line-height: 1.38;
     }
 
-    .location-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
     .location-chip {
       display: inline-flex;
       align-items: center;
@@ -228,13 +221,13 @@
       color: var(--ink-light);
       text-decoration: none;
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 7px 16px;
       font-family: "Cormorant Garamond", serif;
-      font-size: 14px;
+      font-size: 15px;
       letter-spacing: 1px;
       direction: ltr;
       white-space: nowrap;
-      flex-shrink: 0;
+      margin-top: 8px;
     }
 
     .celebration-note {
@@ -267,10 +260,11 @@
       color: var(--ink-light);
       border: none;
       border-radius: 999px;
-      padding: 7px 16px;
-      font-family: "Tajawal", sans-serif;
-      font-size: 11.5px;
-      font-weight: 500;
+      padding: 7px 18px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 14px;
+      letter-spacing: 0.8px;
+      direction: ltr;
       cursor: pointer;
     }
 
@@ -484,10 +478,7 @@
 
       <div class="detail-block">
         <div class="detail-label">LOCATION</div>
-        <div class="location-row">
-          <div class="detail-value">موقع الاحتفال</div>
-          <a class="location-chip" id="locationBtn" href="https://maps.app.goo.gl/37WfAM2SrBBecybf8?g_st=ic" target="_blank" rel="noopener">Location</a>
-        </div>
+        <a class="location-chip" id="locationBtn" href="https://maps.app.goo.gl/37WfAM2SrBBecybf8?g_st=ic" target="_blank" rel="noopener">Location</a>
       </div>
 
       <div class="celebration-note">
@@ -501,7 +492,7 @@
       </div>
 
       <div class="reminder-wrap">
-        <button type="button" class="reminder-btn" id="icsBtn">تذكير بالموعد</button>
+        <button type="button" class="reminder-btn" id="icsBtn">Celebration Reminder</button>
       </div>
 
       <div class="dots dots-slate"></div>
@@ -556,7 +547,7 @@
       rsvpEndpoint: "https://script.google.com/macros/s/AKfycbwavOav6Zh5jaFpIFPU2rA2V4iw4EJuaQG_Duh5zTWJSeUF2Ap1DV1sKfU1LAURrNup/exec",
       locationUrl: "https://maps.app.goo.gl/37WfAM2SrBBecybf8?g_st=ic",
       eventTitle: "عقد قران أريج",
-      eventLocationLabel: "موقع الاحتفال",
+      eventLocationLabel: "شاليه أوج",
       eventDescription: "دعوة عقد قران أريج بدعوة من أم مشعل"
     };
 
